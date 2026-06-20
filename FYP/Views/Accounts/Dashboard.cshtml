@@ -1,0 +1,284 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = null;
+}
+
+<!-- Load Bootstrap and jQuery -->
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="@Url.Content("~/Scripts/Register.js")"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<!-- Main Layout for the Dashboard -->
+<!-- Main Layout for the Dashboard -->
+<main class="d-flex flex-column">
+    <!-- Sidebar and Content Container -->
+    <div class="d-flex flex-grow-1">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="bg-dark vh-100 text-white p-3">
+            <h4 class="text-white text-center mb-4">Admin Panel</h4>
+            <ul class="nav flex-column">
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-white" href="#">Dashboard</a>
+                </li>
+                <!-- Dropdown for Students -->
+                <li class="nav-item mb-3">
+                    <a class="nav-link dropdown-toggle text-white" data-bs-toggle="collapse" href="#studentMenu" role="button" aria-expanded="false">
+                        Manage Students
+                    </a>
+                    <ul id="studentMenu" class="nav flex-column collapse">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">View Students</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">Add Student</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">Edit Student</a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- Dropdown for Courses -->
+                <li class="nav-item mb-3">
+                    <a class="nav-link dropdown-toggle text-white" data-bs-toggle="collapse" href="#courseMenu" role="button" aria-expanded="false">
+                        Manage Courses
+                    </a>
+                    <ul id="courseMenu" class="nav flex-column collapse">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">View Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">Add Course</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">Edit Course</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-white" href="#">Reports</a>
+                </li>
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-white" href="#">Settings</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div id="content" class="w-100">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Dashboard</a>
+                    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <!-- Profile Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarProfile" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Profile
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarProfile">
+                                    <li><a class="dropdown-item" href="#">View Profile</a></li>
+                                    <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                                </ul>
+                            </li>
+                            <!-- Logout Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarLogout" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Logout
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarLogout">
+                                    <li><a class="dropdown-item" href="#">Sign Out</a></li>
+                                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <div class="container mt-4">
+                <div class="row">
+                    <!-- Card 1 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("studentRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Students Info</h5>
+                                    <p class="card-text"><i class="bi bi-person-circle"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("teacherRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Teachers</h5>
+                                    <p class="card-text"><i class="bi bi-book"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("eduDetails", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Educational Details</h5>
+                                    <p class="card-text"><i class="bi bi-check-circle"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("courses", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Courses</h5>
+                                    <p class="card-text"><i class="bi bi-bar-chart"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- Card 5 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("studentRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Exams</h5>
+                                    <p class="card-text"><i class="bi bi-clock"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("studentRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">Fees</h5>
+                                    <p class="card-text"><i class="bi bi-people"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("studentRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">New Admissions</h5>
+                                    <p class="card-text"><i class="bi bi-person-plus"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card 8 -->
+                    <div class="col-md-3 mb-3">
+                        <a href="@Url.Action("studentRegistration", "Admin")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-white text-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title">ID Cards</h5>
+                                    <p class="card-text"><i class="bi bi-calendar"></i> </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white text-center py-3 mt-5">
+        <p>&copy; 2024 Student Management System. All Rights Reserved.</p>
+    </footer>
+</main>
+
+<!-- Additional Styles for Dashboard Layout -->
+<style>
+    /* Ensure full height layout for body and html */
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    /* Main layout */
+    main {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Flexbox for sidebar and content */
+    .d-flex {
+        display: flex;
+    }
+
+    .flex-grow-1 {
+        flex-grow: 1;
+    }
+
+    /* Sidebar adjustments */
+    #sidebar {
+        width: 250px;
+        background-color: #343a40;
+        min-height: 100vh;
+    }
+
+    /* Content area grows to fill space */
+    #content {
+        flex-grow: 1;
+        padding: 15px;
+        background-color: #f5f5f5;
+    }
+
+    /* Card styles */
+    .card {
+        border-radius: 10px;
+        border: none;
+        background-color: #fff;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        color: #6c757d;
+    }
+
+    .card-text {
+        font-size: 1.5rem;
+        color: #6c757d;
+    }
+
+    /* Icon styles */
+    .bi {
+        font-size: 2rem;
+        vertical-align: middle;
+    }
+
+    /* Footer styles */
+    .footer {
+        background-color: #343a40;
+        padding: 10px 0;
+        margin-top: auto; /* Footer sticks to bottom */
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .navbar {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Challan" targetNamespace="http://tempuri.org/Challan.xsd" xmlns:mstns="http://tempuri.org/Challan.xsd" xmlns="http://tempuri.org/Challan.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Challan" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="Challan" msprop:Generator_DataSetName="Challan">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtChallan" msprop:Generator_RowEvHandlerName="dtChallanRowChangeEventHandler" msprop:Generator_RowDeletedName="dtChallanRowDeleted" msprop:Generator_RowDeletingName="dtChallanRowDeleting" msprop:Generator_RowEvArgName="dtChallanRowChangeEvent" msprop:Generator_TablePropName="dtChallan" msprop:Generator_RowChangedName="dtChallanRowChanged" msprop:Generator_RowChangingName="dtChallanRowChanging" msprop:Generator_TableClassName="dtChallanDataTable" msprop:Generator_RowClassName="dtChallanRow" msprop:Generator_TableVarName="tabledtChallan" msprop:Generator_UserTableName="dtChallan">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ChallanNumber" msprop:Generator_ColumnPropNameInRow="ChallanNumber" msprop:Generator_ColumnPropNameInTable="ChallanNumberColumn" msprop:Generator_ColumnVarNameInTable="columnChallanNumber" msprop:Generator_UserColumnName="ChallanNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="Std_ID" msprop:Generator_ColumnPropNameInRow="Std_ID" msprop:Generator_ColumnPropNameInTable="Std_IDColumn" msprop:Generator_ColumnVarNameInTable="columnStd_ID" msprop:Generator_UserColumnName="Std_ID" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalAmount" msprop:Generator_ColumnPropNameInRow="TotalAmount" msprop:Generator_ColumnPropNameInTable="TotalAmountColumn" msprop:Generator_ColumnVarNameInTable="columnTotalAmount" msprop:Generator_UserColumnName="TotalAmount" type="xs:string" minOccurs="0" />
+              <xs:element name="SocietyFee" msprop:Generator_ColumnPropNameInRow="SocietyFee" msprop:Generator_ColumnPropNameInTable="SocietyFeeColumn" msprop:Generator_ColumnVarNameInTable="columnSocietyFee" msprop:Generator_UserColumnName="SocietyFee" type="xs:string" minOccurs="0" />
+              <xs:element name="MedicalFee" msprop:Generator_ColumnPropNameInRow="MedicalFee" msprop:Generator_ColumnPropNameInTable="MedicalFeeColumn" msprop:Generator_ColumnVarNameInTable="columnMedicalFee" msprop:Generator_UserColumnName="MedicalFee" type="xs:string" minOccurs="0" />
+              <xs:element name="DateGenerated" msprop:Generator_ColumnPropNameInRow="DateGenerated" msprop:Generator_ColumnPropNameInTable="DateGeneratedColumn" msprop:Generator_ColumnVarNameInTable="columnDateGenerated" msprop:Generator_UserColumnName="DateGenerated" type="xs:string" minOccurs="0" />
+              <xs:element name="StudentName" msprop:Generator_ColumnPropNameInRow="StudentName" msprop:Generator_ColumnPropNameInTable="StudentNameColumn" msprop:Generator_ColumnVarNameInTable="columnStudentName" msprop:Generator_UserColumnName="StudentName" type="xs:string" minOccurs="0" />
+              <xs:element name="DegreeProgram" msprop:Generator_ColumnPropNameInRow="DegreeProgram" msprop:Generator_ColumnPropNameInTable="DegreeProgramColumn" msprop:Generator_ColumnVarNameInTable="columnDegreeProgram" msprop:Generator_UserColumnName="DegreeProgram" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

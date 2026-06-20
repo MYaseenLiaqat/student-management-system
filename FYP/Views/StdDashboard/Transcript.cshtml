@@ -1,0 +1,98 @@
+﻿
+@{
+    ViewBag.Title = "Transcript";
+    Layout = null;
+
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Student Transcript</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>GPA:</strong> <span id="gpa">N/A</span></p> <!-- ✅ GPA Display -->
+            <table class="table table-bordered" id="transcriptTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Semester</th>
+                        <th>Batch</th>
+                        <th>Course ID</th>
+                        <th>Course Name</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="transcriptBody">
+                    <!-- Data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        fetchStudentTranscript();
+    });
+
+    
+    function fetchStudentTranscript() {
+        $.ajax({
+            url: '/StdDashboard/GetStudentTranscript', // No need to pass studentId anymore
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                if (data.error) {
+                    alert(data.error); // Handle session expiry
+                    return;
+                }
+                console.log("Transcript Data:", data); // Debugging
+                displayTranscript(data);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error fetching transcript:", error);
+            }
+        });
+    }
+
+    function displayTranscript(transcript) {
+        let tableBody = $('#transcriptBody');
+        tableBody.empty();
+
+        let totalPoints = 0, totalCourses = 0; // Initialize GPA variables
+
+        transcript.forEach(row => {
+            let rowHtml = `
+            <tr>
+                <td>${row.StudentID}</td>
+                <td>${row.StudentName}</td>
+                <td>${row.Semester}</td>
+                <td>${row.Batch}</td>
+                <td>${row.CourseID}</td>
+                <td>${row.CourseName}</td>
+                <td>${row.Grade}</td>
+            </tr>
+        `;
+            tableBody.append(rowHtml);
+
+            // GPA Calculation
+            if (row.GradePoint !== undefined) {  // Ensure GradePoint is present
+                totalPoints += parseFloat(row.GradePoint);
+                totalCourses++;
+            }
+        });
+
+        // Calculate GPA and display it
+        let gpa = totalCourses > 0 ? (totalPoints / totalCourses).toFixed(2) : 'N/A';
+        $('#gpa').text(gpa);
+    }
+
+
+</script>

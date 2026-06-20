@@ -1,0 +1,83 @@
+﻿@{
+    ViewBag.Title = "Courses";
+    Layout = null;
+}
+
+<!-- Include necessary scripts and styles -->
+<script src="@Url.Content("~/Scripts/jquery-3.7.0.min.js")"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/Student.js"></script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<div class="container my-5">
+    <!-- Card for selecting degree and courses -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0" style="background-color: #f8f9fa;">
+                <div class="card-header" style="background-color: #e2e3e8; color: #212529;">
+                    <h2>Select Your Degree and Courses</h2>
+                </div>
+                <div class="card-body">
+                    <!-- Dropdown to select degree type -->
+                    <div class="mb-4">
+                        <label for="degreeSelect" class="form-label">Degree Type</label>
+                        <select id="degreeSelect" class="form-select">
+                            <option value="">Select Degree Type</option>
+                        </select>
+                    </div>
+
+                    <h4 class="text-center mb-4" style="color: #6c757d;">Select Your Courses</h4>
+
+                    <!-- Table to display courses once a degree is selected -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" id="coursesTable" style="display:none;">
+                            <thead class="table-secondary text-center">
+                                <tr>
+                                    <th scope="col">Select</th>
+                                    <th scope="col">Course Name</th>
+                                    <th scope="col">Credit Hours</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesBody">
+                                <!-- Courses will be appended here by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button id="submitCourses" class="btn btn-light border" onclick="RegisterCourses();" style="display:none;">
+                            <i class="bi bi-check-circle"></i> Register Courses
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card for displaying registered courses -->
+    <div class="row justify-content-center my-5">
+        <div class="col-md-10">
+            <div class="card shadow-lg border-0" style="background-color: #f8f9fa;">
+                <div class="card-header" style="background-color: #e2e3e8; color: #212529;">
+                    <h2>Your Selected Courses</h2>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered" id="studentCoursesTable" style="display:none;">
+                        <thead class="table-secondary text-center">
+                            <tr>
+                                <th>Program Name</th>
+                                <th>Course Name</th>
+                                <th>Credit Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentCoursesBody">
+                            <!-- Student's courses will be appended here by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

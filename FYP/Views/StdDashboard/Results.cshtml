@@ -1,0 +1,103 @@
+﻿
+@{
+    ViewBag.Title = "Results";
+    Layout = null;
+
+}
+
+
+<!-- Load Bootstrap and jQuery -->
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/Student.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<div class="container mt-4">
+    <!-- Student Information Section -->
+    <div class="card bg-light shadow-sm mb-4">
+        <div class="card-header bg-secondary text-light">
+            <h5 class="mb-0">Student Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="studentId" class="form-label">Student ID:</label>
+                    <input type="text" id="studentId" class="form-control" readonly>
+                </div>
+                <div class="col-md-3">
+                    <label for="studentName" class="form-label">Name:</label>
+                    <input type="text" id="studentName" class="form-control" readonly>
+                </div>
+                <div class="col-md-3">
+                    <label for="semester" class="form-label">Semester:</label>
+                    <input type="text" id="semester" class="form-control" readonly>
+                </div>
+                <div class="col-md-3">
+                    <label for="batch" class="form-label">Batch:</label>
+                    <input type="text" id="batch" class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Table Section -->
+    <div class="card bg-light shadow-sm">
+        <div class="card-header bg-secondary text-light">
+            <h5 class="mb-0">Course Grades</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover" id="resultsTable">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Course ID</th>
+                        <th>Course Name</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                    <!-- Results will be populated here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+
+$(document).ready(function () {
+    fetchStudentResults();
+});
+
+function fetchStudentResults() {
+    $.ajax({
+        url: '/StdDashboard/GetStudentResults', // Ensure this matches your MVC Controller route
+        type: 'GET',
+        dataType: 'json',
+        success: function (data) {
+            console.log("Received Data:", data); // Debugging
+            displayResults(data);
+        },
+        error: function (xhr, status, error) {
+            console.error("Error fetching results:", error);
+        }
+    });
+}
+
+function displayResults(results) {
+    let tableBody = $('#resultsBody');
+    tableBody.empty();
+
+    results.forEach(result => {
+        let row = `
+<tr>
+    <td>${result.CourseID || 'N/A'}</td>
+    <td>${result.CourseName || 'N/A'}</td>
+    <td>${result.Grade || 'N/A'}</td>
+</tr>
+        `;
+        tableBody.append(row);
+    });
+}
+</script>

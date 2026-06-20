@@ -1,0 +1,240 @@
+﻿@{
+    ViewBag.Title = "studentRegistration";
+    Layout = null;
+}
+
+<!-- Load Bootstrap and jQuery -->
+<script src="@Url.Content("~/Scripts/jquery-3.7.0.min.js")"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/Admin.js"></script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<!-- Main Layout for Student Registration -->
+<main class="d-flex">
+    <!-- Sidebar -->
+    <nav id="sidebar" class="bg-dark vh-100 text-white p-3">
+        <h4 class="text-white text-center mb-4">Admin Panel</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Dashboard</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Manage Students</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Manage Courses</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Reports</a>
+            </li>
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Settings</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Content Area -->
+    <div id="content" class="w-100">
+        <!-- Navbar -->
+        <nav class="navbar navbar-light bg-light mb-4">
+            <a class="navbar-brand" href="#">Student Registration</a>
+            <!-- Search Bar -->
+            <form id="searchForm" class="form-inline my-2 my-lg-0 float-right" onsubmit="GetStudent(); return false;">
+                <input id="Std_ID" class="form-control mr-sm-2" type="search" placeholder="Enter Student ID" aria-label="Search">
+                <button class="btn btn-secondary my-2 my-sm-0" type="submit">Search</button>
+            </form>
+
+        </nav>
+
+        <!-- Student Registration Form -->
+        <div class="container">
+            <form>
+                <div class="row">
+                    <!-- CNIC -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Cnic" class="form-label">CNIC</label>
+                        <input type="text" class="form-control" id="Std_Cnic" name="Std_Cnic" required>
+                    </div>
+                    <!-- Name -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Name" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="Std_Name" name="Std_Name" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Surname -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Surname" class="form-label">Surname</label>
+                        <input type="text" class="form-control" id="Std_Surname" name="Std_Surname">
+                    </div>
+                    <!-- Guardian -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Guardian" class="form-label">Guardian</label>
+                        <input type="text" class="form-control" id="Std_Guardian" name="Std_Guardian">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Phone -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Phone" class="form-label">Phone</label>
+                        <input type="text" class="form-control" id="Std_Phone" name="Std_Phone" required>
+                    </div>
+                    <!-- Email -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="Std_Email" name="Std_Email" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Address -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Address" class="form-label">Address</label>
+                        <input type="text" class="form-control" id="Std_Address" name="Std_Address" required>
+                    </div>
+                    <!-- City -->
+                    <div class="col-md-6 mb-3">
+                        <label for="City" class="form-label">City</label>
+                        <input type="text" class="form-control" id="City" name="City" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Date of Birth -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_DOB" class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" id="Std_DOB" name="Std_DOB" required>
+                    </div>
+                    <!-- Gender -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Gender" class="form-label">Gender</label>
+                        <select class="form-control" id="Gender" name="Gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Degree -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Degree" class="form-label">Degree</label>
+                        <input type="text" class="form-control" id="Degree" name="Degree">
+                    </div>
+                    <!-- Batch -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Batch" class="form-label">Batch</label>
+                        <input type="text" class="form-control" id="Batch" name="Batch">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Semester -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Semester" class="form-label">Semester</label>
+                        <input type="text" class="form-control" id="Semester" name="Semester">
+                    </div>
+                    <!-- Status -->
+                    <div class="col-md-6 mb-3">
+                        <label for="Std_Status" class="form-label">Status</label>
+                        <input type="text" class="form-control" id="Std_Status" name="Std_Status">
+                    </div>
+                </div>
+                <!-- Excel Upload Section -->
+                <!-- Excel Upload Section -->
+                <div class="mb-4">
+                    <label for="excelFile" class="form-label">Attach Excel File</label>
+                    <input type="file" class="form-control" id="excelFile" name="excelFile" accept=".xlsx, .xls">
+                    <button type="button" class="btn btn-primary mt-2" onclick="uploadExcelFile();">Upload Excel</button>
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary" onclick="registerStudent();">Register</button>
+            </form>
+    </div>
+    <!-- Add this table inside your content area -->
+    <div class="container mt-4">
+        <table id="studentDetails" class="table table-striped fs-6 fw-normal table-bordered table-sm">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>CNIC</th>
+                    <th>Name</th>
+                    <th>Surname</th>
+                    <th>Guardian</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>City</th>
+                    <th>DOB</th>
+                    <th>Gender</th>
+                    <th>Degree</th>
+                    <th>Batch</th>
+                    <th>Semester</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be inserted here by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white text-center py-3 mt-5">
+        <p>&copy; 2024 Student Management System. All Rights Reserved.</p>
+    </footer>
+    </div>
+</main>
+
+<!-- Additional Styles -->
+<style>
+    #sidebar {
+        width: 250px;
+    }
+
+    #content {
+        flex-grow: 1;
+        padding: 15px;
+        background-color: #f5f5f5;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #343a40;
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .footer {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .form-inline {
+        display: flex;
+        align-items: center;
+    }
+    .table th, .table td {
+        padding: 0.5rem; /* Adjust padding as needed */
+    }
+
+    .table th {
+        font-weight: bold; /* Ensure header text is bold */
+    }
+
+</style>

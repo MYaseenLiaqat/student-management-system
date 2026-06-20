@@ -1,0 +1,131 @@
+﻿@{
+    ViewBag.Title = "Fee";
+    Layout = null;
+}
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<div class="container mt-5">
+    <h3>Fee Calculation</h3>
+
+    <!-- Student Info Card -->
+    <div class="card mb-4" style="background-color: #f8f9fa; border: 1px solid #ced4da;">
+        <div class="card-header" style="background-color: #6c757d; color: white;">
+            <h4>Student Information</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student ID:</strong> <span id="studentId">@Session["StudentID"]</span></p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><strong>Student Name:</strong> Yaseen Liaqat</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Program:</strong> Bachelor of Science</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Email:</strong> 70138388@student.uol.edu.pk</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="calculateFeeBtn" class="btn btn-secondary mb-3">Calculate Fees</button> <!-- Gray button -->
+
+    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+        <table class="table table-bordered" id="coursesTable">
+            <thead class="table-secondary text-center">
+                <tr>
+                    <th>Course Name</th>
+                    <th>Total Fees</th>
+                </tr>
+            </thead>
+            <tbody id="studentCoursesBody">
+                <!-- Student's courses will be appended here by JS -->
+            </tbody>
+            <tfoot class="table-secondary text-center">
+                <tr>
+                    <th>Society Fee</th>
+                    <td id="societyFee">1000</td> <!-- Static Society Fee -->
+                </tr>
+                <tr>
+                    <th>Medical Examination Fee</th>
+                    <td id="medicalFee">500</td> <!-- Static Medical Fee -->
+                </tr>
+                <tr>
+                    <th>Total Fees</th>
+                    <td id="totalFees"></td> <!-- Dynamic Total Fees -->
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div id="feeResult" class="mt-4" style="display: none;">
+        <!-- Fee details will be displayed here -->
+        <button type="button" id="generateChallanBtn" class="btn btn-secondary">Generate Challan</button>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+    $('#calculateFeeBtn').click(function () {
+        var studentId = '@Session["StudentID"]'; // Get student ID from session
+
+        $.ajax({
+            url: '@Url.Action("CalculateFees", "StdDashboard")',
+            type: 'POST',
+            data: { studentId: studentId },
+            success: function (data) {
+                var totalFees = 0;
+
+                // Clear existing rows
+                $('#studentCoursesBody').empty();
+
+                // Display course fees
+                $.each(data.courseFees, function (index, item) {
+                    var row = `<tr>
+                        <td>${item.CourseName}</td>
+                        <td>${item.TotalFees}</td>
+                    </tr>`;
+                    $('#studentCoursesBody').append(row);
+                    totalFees += item.TotalFees;
+                });
+
+                // Calculate total fees with society and medical fees
+                var societyFee = 1000; // Static
+                var medicalFee = 500; // Static
+                totalFees += societyFee + medicalFee;
+
+                // Update total fees in the footer
+                $('#totalFees').text(totalFees);
+
+                // Show the fee result section with the Generate Challan button
+                $('#feeResult').show();
+            }
+        });
+    });
+
+    $('#generateChallanBtn').click(function () {
+        var studentId = '@Session["StudentID"]'; // Get student ID from session
+        var totalAmount = $('#totalFees').text(); // Get total fees calculated
+        var societyFee = 1000; // Static Society Fee
+        var medicalFee = 500; // Static Medical Fee
+
+        $.ajax({
+            url: '@Url.Action("GenerateChallanAsync", "StdDashboard")', // Adjusted to async action
+            type: 'POST',
+            data: { studentId: studentId, totalFee: totalAmount }, // Pass totalFee directly
+            success: function (data) {
+                console.log(data.challanNumber);
+                // Redirect or handle success response if needed
+                window.location.href = '/Challan.aspx?challanNumber=' + data.challanNumber;
+            }
+        });
+    });
+});
+</script>
+

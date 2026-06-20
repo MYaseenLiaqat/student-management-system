@@ -1,0 +1,239 @@
+﻿@{
+    ViewBag.Title = "StdHome";
+    Layout = null;
+}
+
+<!-- Load Bootstrap and jQuery -->
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+
+<script src="~/Scripts/bootstrap.js"></script>
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/Student.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<!-- Main Layout for the Dashboard -->
+<main class="d-flex flex-column">
+    <!-- Sidebar and Content Container -->
+    <div class="d-flex flex-grow-1">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="bg-secondary vh-100 text-light p-3">
+            <h4 class="text-center mb-4">Student Dashboard</h4>
+            <ul class="nav flex-column">
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-light" href="#">Dashboard</a>
+                </li>
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-light" href="#">Profile</a>
+                </li>
+                <li class="nav-item mb-3">
+                    <a class="nav-link text-light" href="#">Contact Support</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div id="content" class="w-100">
+            <!-- Navbar -->
+            <!-- Navbar with Student ID -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Dashboard</a>
+                    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <!-- Display Student ID instead of "Profile" -->
+                                <!-- Student ID Placeholder -->
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarProfile" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span id="studentIdDisplay">Loading...</span> <!-- This will be populated with the student ID -->
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarProfile">
+                                    <li><a class="dropdown-item" href="#">View Profile</a></li>
+                                    <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                                </ul>
+
+                            </li>
+                            <li class="nav-item">
+                                <button class="btn btn-secondary nav-link" id="logoutButton" role="button">
+                                    Logout
+                                </button>
+                            </li>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <div class="container mt-4">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <!-- Card for Course Registration -->
+                    <div class="col">
+                        <a href="@Url.Action("Courses", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Course Registration</h5>
+                                    <p class="card-text"><i class="bi bi-book"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card for Fee Details -->
+                    <div class="col">
+                        <a href="@Url.Action("Fee", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Fee Details</h5>
+                                    <p class="card-text"><i class="bi bi-wallet"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card for Results -->
+                    <div class="col">
+                        <a href="@Url.Action("Results", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Results</h5>
+                                    <p class="card-text"><i class="bi bi-graph-up"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row row-cols-1 row-cols-md-3 g-4 mt-3">
+                    <!-- Card for Transcript -->
+                    <div class="col">
+                        <a href="@Url.Action("Transcript", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Transcript</h5>
+                                    <p class="card-text"><i class="bi bi-file-earmark-text"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card for Contact Support -->
+                    <div class="col">
+                        <a href="@Url.Action("ContactSupport", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Contact Support</h5>
+                                    <p class="card-text"><i class="bi bi-chat-dots"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Card for Attendance -->
+                    <div class="col">
+                        <a href="@Url.Action("Attendance", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Attendance</h5>
+                                    <p class="card-text"><i class="bi bi-calendar-check"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row row-cols-1 row-cols-md-3 g-4 mt-3">
+                    <!-- Card for Other Functions -->
+                    <div class="col">
+                        <a href="@Url.Action("OtherFunctions", "StdDashboard")" class="text-decoration-none">
+                            <div class="card shadow-sm bg-light text-dark h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Other Functions</h5>
+                                    <p class="card-text"><i class="bi bi-gear"></i></p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-primary text-light text-center py-3 mt-5">
+        <p>&copy; 2024 Student Management System. All Rights Reserved.</p>
+    </footer>
+</main>
+
+<!-- Additional Styles for Dashboard Layout -->
+<style>
+    /* Ensure full height layout for body and html */
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+
+    /* Main layout */
+    main {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Flexbox for sidebar and content */
+    .d-flex {
+        display: flex;
+    }
+
+    .flex-grow-1 {
+        flex-grow: 1;
+    }
+
+    /* Sidebar adjustments */
+    #sidebar {
+        width: 250px;
+        min-height: 100vh;
+    }
+
+    /* Content area grows to fill space */
+    #content {
+        flex-grow: 1;
+        padding: 15px;
+        background-color: #e9ecef;
+    }
+
+    /* Card styles */
+    .card {
+        border-radius: 10px;
+        border: none;
+        background-color: #ffffff;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        color: #6c757d;
+    }
+
+    .card-text {
+        font-size: 1.5rem;
+        color: #6c757d;
+    }
+
+    /* Icon styles */
+    .bi {
+        font-size: 2rem;
+        vertical-align: middle;
+    }
+
+    /* Footer styles */
+    .footer {
+        margin-top: auto; /* Footer sticks to bottom */
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .navbar {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>
