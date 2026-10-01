@@ -1,5 +1,3 @@
-# Student Management System
-
 A web-based Student Management System developed using **ASP.NET MVC**, **C#**, and **SQL Server** to streamline academic and administrative operations within an educational institution.
 
 ## Features
